@@ -84,14 +84,25 @@ export function tick(R: El, vw: number, vh: number): boolean {
     const dw = Math.max(fw, fh * ar), dh = Math.max(fh, fw / ar);
     const offX = (dw - fw) * 0.78, offY = (dh - fh) / 2;
     shots[0].style.transformOrigin = (((ox * dw - offX) / fw) * 100).toFixed(2) + '% ' + (((oy * dh - offY) / fh) * 100).toFixed(2) + '%';
-    const e3 = sm(p, 0.26, 0.56);
-    shots[0].style.transform = 'scale(' + (1 + 6 * e3 * e3) + ')';
-    shots[0].style.opacity = String(1 - sm(p, 0.42, 0.5));
-    // the weaver sits behind the mesh; once the spade opening fills the view, the close-up takes over from his spot
-    const e4 = sm(p, 0.38, 0.46), e6 = sm(p, 0.38, 0.66);
-    const tx = ox * dw - offX - fw / 2, ty = 0.549 * dh - offY - fh / 2;
-    shots[1].style.setProperty('--w', e4.toFixed(4));
-    shots[1].style.transform = 'translate(' + (tx * (1 - e6)).toFixed(1) + 'px,' + (ty * (1 - e6)).toFixed(1) + 'px) scale(' + (1.12 - 0.12 * e6) + ')';
+    const zoom = (q: number) => {
+      const e3 = sm(q, 0.26, 0.56);
+      return 1 + 6 * e3 * e3;
+    };
+    shots[0].style.transform = 'scale(' + zoom(p) + ')';
+    // the mesh dissolves off the weaver: the window fades only while the close-up sits exactly on his spot in it
+    const H0 = 0.39, H1 = 0.43;
+    shots[0].style.opacity = String(1 - sm(p, H0, H1));
+    shots[1].style.setProperty('--w', sm(p, H0 - 0.03, H0).toFixed(4));
+    // the weaver's box in the window picture, as a share of it (same picture as the close-up, scaled down)
+    const WX = 0.7346, WY = 0.5497, WW = 0.3212, WA = 1027 / 775;
+    const z = zoom(Math.min(p, H1));
+    const Ox = ox * dw - offX, Oy = oy * dh - offY;
+    const cx = Ox + z * (WX * dw - offX - Ox), cy = Oy + z * (WY * dh - offY - Oy);
+    const cw = Math.min(fw, fh * WA);
+    const k0 = (z * WW * dw) / cw, x0 = cx - fw / 2, y0 = cy - fh / 2;
+    // after the hand-off the close-up settles into the frame, which then carries him down into About
+    const g = sm(p, H1, 0.66);
+    shots[1].style.transform = 'translate(' + lerp(x0, 0, g).toFixed(1) + 'px,' + lerp(y0, 0, g).toFixed(1) + 'px) scale(' + lerp(k0, 1, g).toFixed(4) + ')';
     landed = p >= 0.999;
     const cue = q('.cue');
     if (cue) cue.style.opacity = String(1 - sm(p, 0, 0.08));

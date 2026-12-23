@@ -80,7 +80,7 @@ export function Home() {
           <Decos list={[{ b: 0, z: 58, r: -12, s: 1, at: { right: '3%', top: '14%' } }, { b: 3, z: 46, r: 18, s: 0.7, at: { left: '2.6%', top: '72%' } }]} />
           <div className="wrap">
             <div className="weaver-row">
-              <div className="weaver"><img src="/images/weaver-cut.webp" alt="A weaver at a wooden handloom, cut from indigo cloth and stitched straight onto the page" width={928} height={698} /></div>
+              <div className="weaver"><img src="/images/weaver-cut.webp" alt="A weaver at a wooden handloom, cut from indigo cloth and stitched straight onto the page" width={1027} height={775} /></div>
               <div className="panel">
                 <CutoutTitle word="ABOUT" label="About" />
                 <p className="say satin">{about.say}</p>
