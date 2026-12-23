@@ -5,7 +5,7 @@ const css = readFileSync('app/globals.css', 'utf8');
 
 describe('stylesheet', () => {
   it('keeps the rules the scroll story depends on', () => {
-    for (const sel of ['.rw.is-pin .show{', '.rw.is-pin .show-pin{', '.rw.is-pin.landed .frame', '.rw.is-live.woven .hero .stitched-name', ':root.dark .rw{'])
+    for (const sel of ['.rw .show-pin{', '.rw.is-pin .hero{height:200vh}', '.rw.is-pin.landed .frame', '.rw.is-live.woven .hero .stitched-name', ':root.dark .rw{'])
       expect(css, sel).toContain(sel);
   });
   it('points at shipped files, not canvas blobs', () => {
