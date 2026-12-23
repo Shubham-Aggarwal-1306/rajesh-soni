@@ -27,7 +27,7 @@ describe('4K pictures', () => {
 describe('phone layout', () => {
   it('centres the column and keeps the header on one line', () => {
     const phone = css.slice(css.lastIndexOf('@media (max-width:820px){'));
-    for (const rule of ['.rw .btns{justify-content:center}', '.rw .chips{justify-content:center}', '.rw .ig-flow::before{display:none}', '.rw .timeline::before{display:none}', 'white-space:nowrap'])
+    for (const rule of ['.rw .btns{justify-content:center}', '.rw .chips{justify-content:center}', '.rw .ig-flow::before{display:none}', '.rw .timeline::before{display:none}', '.rw .ig-step{align-items:center', 'white-space:nowrap'])
       expect(phone, rule).toContain(rule);
   });
 });

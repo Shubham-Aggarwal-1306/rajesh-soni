@@ -354,6 +354,7 @@ body{margin:0;background:#FFFFFF url(/fabric/khadi-weave.webp) 0 0/520px 520px}
   .rw .ig-cap{text-align:center}
   .rw .ig-flow{justify-items:center;gap:30px}
   .rw .ig-flow::before{display:none}
+  .rw .ig-step{align-items:center;text-align:center;gap:10px}
   /* a short gold running stitch between centred steps, never under the words */
   .rw .ig-step + .ig-step::before{content:"";display:block;width:0;height:26px;margin:-6px auto 4px;border-left:2px dashed var(--gold)}
   .rw .ig-note{max-width:20em}
