@@ -21,6 +21,8 @@ export function Story({ children }: { children: ReactNode }) {
 
     const run = () => {
       const vh = window.innerHeight;
+      // 100vw counts the scrollbar; CSS subtracts this so nothing pokes out sideways
+      document.documentElement.style.setProperty('--sbw', `${window.innerWidth - document.documentElement.clientWidth}px`);
       markCurrentSection(R, vh);
       const pin = !mq.matches;
       R.classList.toggle('is-pin', pin);
