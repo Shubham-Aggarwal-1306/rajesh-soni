@@ -60,7 +60,7 @@ export function Home() {
           <div className="stage">
             <div className="hero-text">
               <p className="role">{person.role}</p>
-              <h1 className="name stitched-name weft"><span className="sr">{person.name}</span><ThemedImg src={satinName} width={1197} height={218} fetchPriority="high" /></h1>
+              <h1 className="name stitched-name weft"><span className="sr">{person.name}</span><ThemedImg src={satinName} width={1600} height={284} fetchPriority="high" /></h1>
               <p className="lead">{hero.lead}</p>
               <Buttons style={{ marginTop: 6 }} />
             </div>
@@ -196,7 +196,7 @@ export function Home() {
 
       <footer className="foot">
         <div className="foot-in">
-          <div className="foot-top"><ThemedImg className="foot-mark" src={mark} width={150} height={149} loading="lazy" /><p className="big chain-name"><span className="sr">{person.name}</span><ThemedImg src={chainName} width={1193} height={271} loading="lazy" /></p></div>
+          <div className="foot-top"><ThemedImg className="foot-mark" src={mark} width={150} height={149} loading="lazy" /><p className="big chain-name"><span className="sr">{person.name}</span><ThemedImg src={chainName} width={1600} height={288} loading="lazy" /></p></div>
           <div className="foot-row" style={{ alignItems: 'flex-start' }}>
             <div className="foot-cols">
               <div className="foot-col"><p className="cap">Pages</p>{pages.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}</div>

@@ -31,3 +31,21 @@ describe('phone layout', () => {
       expect(phone, rule).toContain(rule);
   });
 });
+
+describe('stitched name pictures', () => {
+  const home = readFileSync('components/Home.tsx', 'utf8');
+  const size = (f: string) => {
+    const b = readFileSync(`public/images/${f}.webp`);
+    // VP8X header: canvas width and height minus one, 24-bit little endian
+    expect(b.toString('ascii', 12, 16)).toBe('VP8X');
+    return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+  };
+  it('ships the Rozha One redraw in both themes at one size per stitch', () => {
+    expect(size('name-satin')).toEqual([1600, 284]);
+    expect(size('name-satin-ivory')).toEqual([1600, 284]);
+    expect(size('name-chain')).toEqual([1600, 288]);
+    expect(size('name-chain-light')).toEqual([1600, 288]);
+    expect(home).toContain('src={satinName} width={1600} height={284}');
+    expect(home).toContain('src={chainName} width={1600} height={288}');
+  });
+});
