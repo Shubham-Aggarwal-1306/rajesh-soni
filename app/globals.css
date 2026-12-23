@@ -5,19 +5,19 @@ html,body{overflow-x:clip}
 /* no overflow clip on .rw itself: Chrome then stops lazy pictures inside it from loading */
 body{margin:0;background:#FFFFFF url(/fabric/khadi-weave.webp) 0 0/520px 520px}
 :root.dark body{background:#121A28 url(/fabric/khadi-dark.webp) 0 0/520px 520px}
-.rw{--khadi:url(/fabric/khadi-weave.webp);--weave:url(/fabric/khadi-weave.webp);--khadi-white:url(/fabric/khadi-weave.webp);font-family:var(--font-geist),system-ui,sans-serif;color:var(--ink);background-color:var(--white)}
+.rw{--khadi:url(/fabric/khadi-weave.webp);--weave:url(/fabric/khadi-weave.webp);--khadi-white:url(/fabric/khadi-weave.webp);font-family:var(--font-body),system-ui,sans-serif;color:var(--ink);background-color:var(--white)}
 :root.dark .rw{--khadi:url(/fabric/khadi-dark.webp);--weave:url(/fabric/khadi-dark.webp)}
 /* each themed image is rendered twice; only the one for the current theme shows */
 :root:not(.dark) .th-dark,:root.dark .th-light{display:none !important}
 /* Rajesh Soni, woven rework: shared styles for every board */
 .rw{--white:#FFFFFF;--ink:#1E2233;--madder:#A8432F;--gold:#C9962B;--grey:rgba(30,34,51,.78);--mist:rgba(30,34,51,.06);--rule:rgba(30,34,51,.16);
-  --ease:cubic-bezier(.22,.8,.24,1);color:var(--ink);background-color:var(--white);background-image:var(--khadi);background-size:520px 520px;font-family:var(--font-geist),system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  --ease:cubic-bezier(.22,.8,.24,1);color:var(--ink);background-color:var(--white);background-image:var(--khadi);background-size:520px 520px;font-family:var(--font-body),system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 .rw *{box-sizing:border-box}
 .rw img{display:block;max-width:100%}
 .rw a{color:inherit}
 .rw .lnk{color:var(--madder);text-decoration:underline;text-decoration-style:dashed;text-underline-offset:4px}
 .rw .wrap{max-width:1200px;margin:0 auto;padding:0 40px}
-.rw .name{font-family:var(--font-jacquard),serif;font-weight:400;letter-spacing:.01em;line-height:.9}
+.rw .name{font-family:var(--font-rozha),serif;font-weight:400;letter-spacing:0;line-height:1}
 .rw .h2{font-family:var(--font-rozha),serif;font-weight:400;font-size:clamp(34px,4.4vw,56px);line-height:1.08;margin:0;color:var(--ink);text-wrap:balance}
 .rw .h3{font-family:var(--font-rozha),serif;font-weight:400;font-size:26px;line-height:1.15;margin:0}
 .rw .lead{font-size:19px;line-height:1.6;color:var(--ink);margin:0;max-width:34em}
@@ -29,7 +29,7 @@ body{margin:0;background:#FFFFFF url(/fabric/khadi-weave.webp) 0 0/520px 520px}
 .rw .cloth{background-color:#FFFFFF;background-image:var(--khadi);background-size:520px 520px}
 /* buttons and chips */
 .rw .btns{display:flex;flex-wrap:wrap;gap:12px}
-.rw .btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 30px;font:500 16px/1 var(--font-geist),sans-serif;text-decoration:none;cursor:pointer;border:0;background:none;transition:transform .3s var(--ease)}
+.rw .btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 30px;font:500 16px/1 var(--font-body),sans-serif;text-decoration:none;cursor:pointer;border:0;background:none;transition:transform .3s var(--ease)}
 .rw .btn::before{content:"";position:absolute;inset:0;z-index:-2;background-color:var(--cl);background-image:var(--weave);background-size:260px;background-blend-mode:multiply;
   clip-path:polygon(1.5% 9%,19% 2%,41% 6%,63% 0,86% 5%,99% 1%,97% 46%,100% 90%,78% 97%,55% 93%,31% 100%,9% 95%,0 99%,2.5% 52%);transition:transform .3s var(--ease)}
 .rw .btn::after{content:"";position:absolute;inset:7px 11px;z-index:-1;border:1.5px dashed var(--st);border-radius:2px;pointer-events:none}
@@ -287,7 +287,7 @@ body{margin:0;background:#FFFFFF url(/fabric/khadi-weave.webp) 0 0/520px 520px}
 .rw .ig-flow{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
 .rw .ig-flow::before{content:"";position:absolute;left:24px;right:14%;top:32px;border-top:2px dashed var(--gold);clip-path:inset(-4px calc((1 - var(--d)) * 100%) -4px 0)}
 .rw .ig-step{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:14px;will-change:transform,opacity}
-.rw .ig-patch{position:relative;isolation:isolate;display:inline-flex;align-items:center;min-height:64px;padding:0 26px;font:600 16px/1.2 var(--font-geist),sans-serif;color:#FFFFFF;--cl:var(--madder);--sw:url(/fabric/swatch-madder.jpg);--st:rgba(255,255,255,.9)}
+.rw .ig-patch{position:relative;isolation:isolate;display:inline-flex;align-items:center;min-height:64px;padding:0 26px;font:600 16px/1.2 var(--font-body),sans-serif;color:#FFFFFF;--cl:var(--madder);--sw:url(/fabric/swatch-madder.jpg);--st:rgba(255,255,255,.9)}
 .rw .ig-patch::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--sw) center/cover no-repeat;background-color:var(--cl);filter:drop-shadow(0 2px 2px rgba(30,34,51,.18));
   clip-path:polygon(2% 8%,22% 1%,46% 6%,70% 0,97% 6%,100% 48%,97% 95%,74% 100%,49% 94%,25% 99%,1% 93%,0 50%)}
 .rw .ig-patch::after{content:"";position:absolute;inset:7px 10px;z-index:-1;border:1.5px dashed var(--st);border-radius:2px;pointer-events:none}
@@ -327,3 +327,55 @@ body{margin:0;background:#FFFFFF url(/fabric/khadi-weave.webp) 0 0/520px 520px}
 :root.dark .rw .ig-step:nth-child(3n+2) .ig-patch::before,:root.dark .rw .ig-step:nth-child(3n) .ig-patch::before{filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
 :root.dark .rw .stack-tool img{filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
 @media (prefers-reduced-motion:reduce){.rw .ig{--d:1 !important}}
+
+/* phone, Dec 23 ("we can use more centring for mobile ... overall experience for mobile is not that good"):
+   one centred column, the header on one line, less empty cloth, flows and the timeline down the middle */
+@media (max-width:820px){
+  .rw .nav-in{padding:12px 16px;gap:10px}
+  .rw .brand{gap:8px}
+  .rw .brand img{width:34px;height:34px}
+  .rw .brand .name{font-size:22px;white-space:nowrap}
+  .rw .nls{gap:2px}
+  .rw .nls .btn{min-height:40px;padding:0 16px;font-size:15px;white-space:nowrap}
+  .rw .nls .btn .lbl{white-space:nowrap}
+  .rw .hero-text,.rw .panel,.rw .contact,.rw .loom-head,.rw .proj-text,.rw .skill-text,.rw .job>div,.rw .job-row{text-align:center;align-items:center}
+  .rw .hero-text{display:flex;flex-direction:column;gap:18px}
+  .rw .hero .stitched-name{max-width:340px;margin:0 auto}
+  .rw .lead,.rw .p,.rw .say{margin-left:auto;margin-right:auto;max-width:30em}
+  .rw .btns{justify-content:center}
+  .rw .chips{justify-content:center}
+  .rw .ct{display:flex;justify-content:center}
+  .rw .ct-row{margin:0 auto}
+  .rw .sec{padding:64px 0}
+  .rw .weaver{max-width:340px;margin:0 auto}
+  .rw .skill,.rw .skill:nth-child(4){display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+  .rw .skill-icon{width:120px}
+  .rw .proj-art{max-width:420px;margin:0 auto}
+  .rw .ig-cap{text-align:center}
+  .rw .ig-flow{justify-items:center;gap:30px}
+  .rw .ig-flow::before{display:none}
+  .rw .ig-step{align-items:center;text-align:center;gap:10px}
+  /* a short gold running stitch between centred steps, never under the words */
+  .rw .ig-step + .ig-step::before{content:"";display:block;width:0;height:26px;margin:-6px auto 4px;border-left:2px dashed var(--gold)}
+  .rw .ig-note{max-width:20em}
+  .rw .ig-aside{flex-direction:column;align-items:center;gap:10px;text-align:center}
+  .rw .ig-aside li{padding-left:0}
+  .rw .ig-aside li::before{display:none}
+  .rw .stack-row{justify-items:center;text-align:center}
+  .rw .stack-tools{justify-content:center}
+  .rw .stack-tools::before{display:none}
+  .rw .job-row{display:flex;flex-direction:column;gap:6px}
+  .rw .job-row,.rw .job-row:nth-last-child(-n+2){background-position:center bottom;background-size:60% 1.5px}
+  .rw .timeline{padding:0;margin:40px auto 0;max-width:none}
+  .rw .timeline::before{display:none}
+  .rw .tl{padding:0 0 18px;align-items:center;text-align:center;gap:6px}
+  .rw .tl::before{position:relative;left:auto;top:auto;flex:none;margin-bottom:8px}
+  .rw .tl + .tl::after{content:"";order:-1;display:block;width:2px;height:34px;margin:0 auto 14px;background:repeating-linear-gradient(var(--madder) 0 9px,transparent 9px 15px)}
+  .rw .contact-row{justify-items:center}
+  .rw .singers-art{margin-top:8px}
+  .rw .foot-top,.rw .foot-row{align-items:center;text-align:center}
+  .rw .foot-mark{margin:0 auto}
+  .rw .foot-cols{justify-content:center;text-align:center}
+  .rw .foot-col{align-items:center}
+  .rw .foot-base{flex-direction:column;align-items:center;gap:8px;text-align:center}
+}

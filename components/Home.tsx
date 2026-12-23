@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { about, contact, education, experience, hero, igAi, person, projects, projectsLead, shelves, stack, withoutPlaceholders } from '../lib/content';
+import { about, contact, education, experience, hero, igAi, person, projects, projectsLead, shelves, stack, withoutPlaceholders, hiRes } from '../lib/content';
 import { stitchFilters } from '../lib/stitch-filters';
 import { Button, CutoutTitle, Decos, ThemedImg, css } from './bits';
 import { Story } from './Story';
@@ -66,10 +66,10 @@ export function Home() {
             </div>
             <div className="frame-slot" aria-hidden="true" />
             <div className="frame">
-              <img className="haze" src="/images/thread-window.webp" alt="" />
+              <img className="haze" src="/images/thread-window.webp" srcSet={hiRes('thread-window')} sizes="100vw" alt="" />
               <div className="win">
-                <img className="shot" src="/images/thread-window.webp" fetchPriority="high" alt="A jali window stitched from ivory and gold thread; a weaver works at his loom behind it, seen through its large spade opening" />
-                <img className="shot inside" src="/images/weaver-cut.webp" alt="" />
+                <img className="shot" src="/images/thread-window.webp" srcSet={hiRes('thread-window')} sizes="100vw" fetchPriority="high" alt="A jali window stitched from ivory and gold thread; a weaver works at his loom behind it, seen through its large spade opening" />
+                <img className="shot inside" src="/images/weaver-cut.webp" srcSet={hiRes('weaver-cut')} sizes="100vw" alt="" />
               </div>
             </div>
             <p className="cue" aria-hidden="true"><i />Scroll</p>
@@ -80,7 +80,7 @@ export function Home() {
           <Decos list={[{ b: 0, z: 58, r: -12, s: 1, at: { right: '3%', top: '14%' } }, { b: 3, z: 46, r: 18, s: 0.7, at: { left: '2.6%', top: '72%' } }]} />
           <div className="wrap">
             <div className="weaver-row">
-              <div className="weaver"><img src="/images/weaver-cut.webp" alt="A weaver at a wooden handloom, cut from indigo cloth and stitched straight onto the page" width={1027} height={775} /></div>
+              <div className="weaver"><img src="/images/weaver-cut.webp" alt="A weaver at a wooden handloom, cut from indigo cloth and stitched straight onto the page" srcSet={hiRes('weaver-cut')} sizes="(max-width: 820px) 90vw, 50vw" width={1920} height={1449} /></div>
               <div className="panel">
                 <CutoutTitle word="ABOUT" label="About" />
                 <p className="say satin">{about.say}</p>
@@ -126,7 +126,7 @@ export function Home() {
           {projects.map((pr) => (
             <Fragment key={pr.slug}>
               <article className={pr.flip ? 'proj flip' : 'proj'}>
-                <div className="proj-art"><img src={pr.art.src} alt={pr.art.alt} width={pr.art.width} height={pr.art.height} loading="lazy" /></div>
+                <div className="proj-art"><img src={pr.art.src} srcSet={pr.art.srcSet} sizes="(max-width: 820px) 92vw, 60vw" alt={pr.art.alt} width={pr.art.width} height={pr.art.height} loading="lazy" /></div>
                 <div className="proj-text">
                   <p className="cap">{pr.cap}</p>
                   <h3 className="h3 big chain" style={{ color: pr.color }}>{pr.name}</h3>
@@ -188,7 +188,7 @@ export function Home() {
                 <p className="mail">{person.email}</p>
                 <div className="btns" style={{ gap: 20 }}><a className="tlink" href={person.github}>GitHub</a><a className="tlink" href={person.linkedin}>LinkedIn</a></div>
               </div>
-              <div className="singers-art"><img className="weft" src="/images/singers-cut.webp" alt="Four Rajasthani folk musicians with a kamaicha, a dholak and khartal, cut from cloth and stitched straight onto the page" width={1121} height={344} loading="lazy" /></div>
+              <div className="singers-art"><img className="weft" src="/images/singers-cut.webp" srcSet={hiRes('singers-cut')} sizes="(max-width: 820px) 100vw, 55vw" alt="Four Rajasthani folk musicians with a kamaicha, a dholak and khartal, cut from cloth and stitched straight onto the page" width={1920} height={589} loading="lazy" /></div>
             </div>
           </div>
         </section>
