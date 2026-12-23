@@ -12,7 +12,16 @@ const description = 'Rajesh Soni, AI engineer. I build AI-enabled web and mobile
 export const metadata: Metadata = {
   title: 'Rajesh Soni, AI Engineer',
   description,
-  icons: { icon: '/logos/favicon-32.png', apple: '/logos/favicon-180.png' },
+  // no background behind the mark (Dec 23 "can we use the favicon wihtout background");
+  // the SVG switches to the ivory mark on dark tabs, the PNG is for browsers without SVG icons.
+  // The home-screen icon keeps its white fill, since iPhones put black behind transparent icons.
+  icons: {
+    icon: [
+      { url: '/favicon.svg', type: 'image/svg+xml', sizes: 'any' },
+      { url: '/logos/favicon-32.png', sizes: '32x32', type: 'image/png' },
+    ],
+    apple: '/logos/favicon-180.png',
+  },
   openGraph: { title: 'Rajesh Soni, AI Engineer', description, type: 'website' },
 };
 
