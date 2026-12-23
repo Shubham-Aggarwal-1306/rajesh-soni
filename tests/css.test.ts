@@ -15,3 +15,9 @@ describe('stylesheet', () => {
     expect(css).not.toMatch(/'Geist'|'Rozha One'|'Jacquard 24'/);
   });
 });
+
+describe('page width', () => {
+  it('clips sideways overflow so the page never scrolls sideways', () => {
+    expect(css).toMatch(/html,body\{overflow-x:clip\}/)
+  })
+})
