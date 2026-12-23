@@ -2,7 +2,7 @@
 html,body{overflow-x:clip}
 /* older browsers without clip: hide on body only, so it passes to the page and pinned scenes still stick */
 @supports not (overflow:clip){body{overflow-x:hidden}}
-.rw{overflow-x:clip}
+/* no overflow clip on .rw itself: Chrome then stops lazy pictures inside it from loading */
 body{margin:0;background:#FFFFFF url(/fabric/khadi-weave.webp) 0 0/520px 520px}
 :root.dark body{background:#121A28 url(/fabric/khadi-dark.webp) 0 0/520px 520px}
 .rw{--khadi:url(/fabric/khadi-weave.webp);--weave:url(/fabric/khadi-weave.webp);--khadi-white:url(/fabric/khadi-weave.webp);font-family:var(--font-geist),system-ui,sans-serif;color:var(--ink);background-color:var(--white)}

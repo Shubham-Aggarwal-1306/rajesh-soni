@@ -20,7 +20,8 @@ describe('page width', () => {
   it('clips sideways overflow so the page never scrolls sideways', () => {
     expect(css).toMatch(/html,body\{overflow-x:clip\}/)
     expect(css).toContain('@supports not (overflow:clip){body{overflow-x:hidden}}')
-    expect(css).toContain('.rw{overflow-x:clip}')
+    // a clip on .rw stops lazy pictures loading in Chrome
+    expect(css).not.toContain('.rw{overflow-x:clip}')
   })
   it('never sizes past the scrollbar with a bare 100vw', () => {
     expect(css).not.toMatch(/\(100vw - 1200px\)/)
