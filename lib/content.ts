@@ -31,6 +31,8 @@ export type Shelf = { name: string; c: string; tc: string; patches: Patch[]; tag
 
 const img = (n: string) => `/images/${n}.webp`;
 const one = (n: string): Themed => ({ light: img(n) });
+/** Dec 23 "Use 4K pics": each scene ships at 1920 wide and 3840 wide; the browser picks by screen size and pixel density */
+export const hiRes = (n: string) => `/images/${n}.webp 1920w, /images/${n}-4k.webp 3840w`;
 
 export const shelves: Shelf[] = [
   {
@@ -90,7 +92,7 @@ export const igAi: Infographic = {
 
 export type Project = {
   slug: string; name: string; cap: string; color: string; flip?: boolean;
-  art: { src: string; alt: string; width: number; height: number };
+  art: { src: string; srcSet: string; alt: string; width: number; height: number };
   body: string; chips: string[]; link?: { href: string; label: string };
   ig: Infographic; aside?: string[];
 };
@@ -100,7 +102,7 @@ export const projectsLead = 'Days of Poker from my day job, and two projects of 
 export const projects: Project[] = [
   {
     slug: 'days-of-poker', name: 'Days of Poker', cap: 'At Unthinkable Solutions', color: 'var(--madder)',
-    art: { src: img('proj-days-of-poker'), width: 1305, height: 519, alt: 'Days of Poker as stitched cloth: a laptop with an admin dashboard, a green felt poker table with cards and chips, and a phone showing a scrolling reel' },
+    art: { src: img('proj-days-of-poker'), srcSet: hiRes('proj-days-of-poker'), width: 1920, height: 764, alt: 'Days of Poker as stitched cloth: a laptop with an admin dashboard, a green felt poker table with cards and chips, and a phone showing a scrolling reel' },
     body: 'A home for live and online poker players. I work on its admin panel, website and mobile app: a reel feed with virtual scrolling, preloading and fast downloads, app components with Yup validation, and Liquid Glass in the interface.',
     chips: ['React', 'React Native', 'TypeScript', 'Yup'],
     link: { href: 'https://daysofpoker.com', label: 'daysofpoker.com' },
@@ -116,7 +118,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'freightledger', name: 'FreightLedger', cap: 'My project', color: 'var(--ink)', flip: true,
-    art: { src: img('proj-freightledger'), width: 1294, height: 606, alt: 'FreightLedger as stitched cloth: a freight truck joined by a gold thread to an invoice, one line circled in red and checked under a magnifying glass' },
+    art: { src: img('proj-freightledger'), srcSet: hiRes('proj-freightledger'), width: 1920, height: 899, alt: 'FreightLedger as stitched cloth: a freight truck joined by a gold thread to an invoice, one line circled in red and checked under a magnifying glass' },
     body: 'Audits carrier invoices for US mid-market shippers. It flags billing errors and finds detention charges that were never billed.',
     chips: ['React', 'TypeScript', 'RTK Query', 'Material UI'],
     ig: {
@@ -132,7 +134,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'baat-cheet', name: 'Baat-Cheet', cap: 'My project', color: 'var(--madder)',
-    art: { src: img('proj-baat-cheet'), width: 1282, height: 692, alt: 'Baat-Cheet as stitched cloth: two phones joined by a gold thread through two speech bubbles, with a notification bell and a friend request' },
+    art: { src: img('proj-baat-cheet'), srcSet: hiRes('proj-baat-cheet'), width: 1920, height: 1036, alt: 'Baat-Cheet as stitched cloth: two phones joined by a gold thread through two speech bubbles, with a notification bell and a friend request' },
     body: 'Real-time one-to-one chat over WebSockets, with friend requests and live notifications.',
     chips: ['JavaScript', 'Socket.io', 'CSS3'],
     ig: {

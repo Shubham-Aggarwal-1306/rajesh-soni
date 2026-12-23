@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from 'next';
-import { Geist, Jacquard_24, Rozha_One } from 'next/font/google';
+import { Mukta, Rozha_One } from 'next/font/google';
 import { themeScript } from '../components/ThemeToggle';
 import './globals.css';
 
-const geist = Geist({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-geist' });
+// Dec 23 "match the font with theme": Mukta (Ek Type, drawn alongside Devanagari) for body text, Rozha One for every display line
+const mukta = Mukta({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-body' });
 const rozha = Rozha_One({ subsets: ['latin'], weight: '400', variable: '--font-rozha' });
-const jacquard = Jacquard_24({ subsets: ['latin'], weight: '400', variable: '--font-jacquard' });
 
 const description = 'Rajesh Soni, AI engineer. I build AI-enabled web and mobile apps with TypeScript, React and React Native.';
 
@@ -34,7 +34,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" className={`${geist.variable} ${rozha.variable} ${jacquard.variable}`} suppressHydrationWarning>
+    <html lang="en-GB" className={`${mukta.variable} ${rozha.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
