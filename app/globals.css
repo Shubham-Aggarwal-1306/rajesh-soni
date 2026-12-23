@@ -210,6 +210,7 @@ body{margin:0;background:#FFFFFF url(/fabric/khadi-weave.webp) 0 0/520px 520px}
   .rw .hero .stitched-name{width:100%}
   .rw .sec{padding:88px 0}
   .rw .weaver-row,.rw .loom-head,.rw .job,.rw .contact-row{grid-template-columns:1fr;gap:28px}
+  .rw .show{margin-bottom:40px}
   .rw .show-pin{grid-template-columns:1fr;gap:40px;padding:0 20px}
   .rw .skill,.rw .skill:nth-child(4){grid-column:auto;display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:start}
   .rw .skill-icon{width:96px}
