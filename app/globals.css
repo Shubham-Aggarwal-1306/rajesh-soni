@@ -1,0 +1,331 @@
+/* Rajesh Soni: shared styles, ported from the approved home page canvas (Dec 23 2026). */
+html,body{overflow-x:clip}
+/* older browsers without clip: hide on body only, so it passes to the page and pinned scenes still stick */
+@supports not (overflow:clip){body{overflow-x:hidden}}
+/* no overflow clip on .rw itself: Chrome then stops lazy pictures inside it from loading */
+body{margin:0;background:#FFFFFF url(/fabric/khadi-weave.webp) 0 0/520px 520px}
+:root.dark body{background:#121A28 url(/fabric/khadi-dark.webp) 0 0/520px 520px}
+.rw{--khadi:url(/fabric/khadi-weave.webp);--weave:url(/fabric/khadi-weave.webp);--khadi-white:url(/fabric/khadi-weave.webp);font-family:var(--font-geist),system-ui,sans-serif;color:var(--ink);background-color:var(--white)}
+:root.dark .rw{--khadi:url(/fabric/khadi-dark.webp);--weave:url(/fabric/khadi-dark.webp)}
+/* each themed image is rendered twice; only the one for the current theme shows */
+:root:not(.dark) .th-dark,:root.dark .th-light{display:none !important}
+/* Rajesh Soni, woven rework: shared styles for every board */
+.rw{--white:#FFFFFF;--ink:#1E2233;--madder:#A8432F;--gold:#C9962B;--grey:rgba(30,34,51,.78);--mist:rgba(30,34,51,.06);--rule:rgba(30,34,51,.16);
+  --ease:cubic-bezier(.22,.8,.24,1);color:var(--ink);background-color:var(--white);background-image:var(--khadi);background-size:520px 520px;font-family:var(--font-geist),system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.rw *{box-sizing:border-box}
+.rw img{display:block;max-width:100%}
+.rw a{color:inherit}
+.rw .lnk{color:var(--madder);text-decoration:underline;text-decoration-style:dashed;text-underline-offset:4px}
+.rw .wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+.rw .name{font-family:var(--font-jacquard),serif;font-weight:400;letter-spacing:.01em;line-height:.9}
+.rw .h2{font-family:var(--font-rozha),serif;font-weight:400;font-size:clamp(34px,4.4vw,56px);line-height:1.08;margin:0;color:var(--ink);text-wrap:balance}
+.rw .h3{font-family:var(--font-rozha),serif;font-weight:400;font-size:26px;line-height:1.15;margin:0}
+.rw .lead{font-size:19px;line-height:1.6;color:var(--ink);margin:0;max-width:34em}
+.rw .p{margin:0;color:var(--ink)}
+.rw .cap{margin:0;font-size:14px;color:var(--grey)}
+.rw .role{margin:0;font-size:15px;font-weight:500;letter-spacing:.04em;color:var(--madder)}
+/* cloth surfaces */
+.rw .khadi{background-color:#FFFFFF;background-image:var(--khadi);background-size:520px 520px}
+.rw .cloth{background-color:#FFFFFF;background-image:var(--khadi);background-size:520px 520px}
+/* buttons and chips */
+.rw .btns{display:flex;flex-wrap:wrap;gap:12px}
+.rw .btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 30px;font:500 16px/1 var(--font-geist),sans-serif;text-decoration:none;cursor:pointer;border:0;background:none;transition:transform .3s var(--ease)}
+.rw .btn::before{content:"";position:absolute;inset:0;z-index:-2;background-color:var(--cl);background-image:var(--weave);background-size:260px;background-blend-mode:multiply;
+  clip-path:polygon(1.5% 9%,19% 2%,41% 6%,63% 0,86% 5%,99% 1%,97% 46%,100% 90%,78% 97%,55% 93%,31% 100%,9% 95%,0 99%,2.5% 52%);transition:transform .3s var(--ease)}
+.rw .btn::after{content:"";position:absolute;inset:7px 11px;z-index:-1;border:1.5px dashed var(--st);border-radius:2px;pointer-events:none}
+.rw .btn:nth-of-type(2)::before{clip-path:polygon(0 4%,24% 0,47% 7%,70% 2%,98% 8%,100% 50%,97% 96%,73% 100%,50% 94%,26% 99%,2% 93%,1% 48%)}
+.rw .btn-primary{color:#FFFFFF;--cl:var(--madder);--st:rgba(255,255,255,.9)}
+.rw .btn-secondary{color:#FFFFFF;--cl:#1C3A5E;--st:rgba(255,255,255,.9)}
+.rw .btn:hover{transform:rotate(-1.2deg) translateY(-1px)}
+.rw .btn-primary:hover{--cl:#8E3826}
+.rw .btn:focus-visible,.rw .nl:focus-visible,.rw .tlink:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.rw .chips{display:flex;flex-wrap:wrap;gap:8px}
+.rw .chip{display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border-radius:999px;font-size:14px;color:var(--ink);background-color:var(--mist);background-image:var(--weave);background-size:240px;background-blend-mode:multiply}
+.rw .tlink{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:500;color:var(--madder);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+/* nav */
+.rw .nav{position:relative;z-index:20}
+.rw .nav-in{max-width:1280px;margin:0 auto;padding:14px 40px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.rw .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.rw .brand img{width:40px;height:40px}
+.rw .brand .name{font-size:30px;color:var(--ink)}
+.rw .nls{display:flex;align-items:center;gap:6px}
+.rw .nl{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;font-size:15px;text-decoration:none;color:var(--ink)}
+.rw .nl{position:relative}
+.rw .nl:hover{background:var(--mist)}
+.rw .nl.cur::after{content:"";position:absolute;left:12px;right:12px;bottom:7px;border-bottom:2px dashed var(--madder)}
+.rw .nav.on{}
+.rw .nav{position:absolute;top:0;left:0;right:0}
+/* Dec 23: "remove the header once scrolled down dont make it sticky": the header sits over the top of the page and scrolls away with it, in every view.
+   Cause of the earlier stuck header: in the live preview's scroll mode a rule set it to position:fixed. */
+
+/* chain and satin stitch lettering (Dec 23: "use chain stitch and satin stitch based on the component")
+   satin: the name (stitched image) and big solid lines; chain: headings and button labels. Body text stays plain, solid ink. */
+.rw .chain{filter:url(#chain)}
+.rw .satin{filter:url(#satin)}
+.rw .btn .lbl{filter:none;letter-spacing:.01em}
+.rw .stitched-name{margin:0;line-height:0}
+.rw .stitched-name img{width:100%;height:auto}
+.rw .chain-name{margin:0;line-height:0}
+.rw .chain-name img{width:100%;height:auto}
+
+/* buttons: real woven cotton, cut unevenly, label stitched on */
+.rw .btn{font-weight:600}
+.rw .btn::before{background:var(--sw) center/cover no-repeat;background-color:var(--cl)}
+.rw .btn-primary{--sw:url(/fabric/swatch-madder.jpg)}
+.rw .btn-secondary{--sw:url(/fabric/swatch-indigo.jpg)}
+.rw .btn-secondary:hover::before{filter:brightness(1.15)}
+.rw .btn-primary:hover::before{filter:brightness(.9)}
+
+/* 1 window: woven from thread, joined to the top and right edges, blurring into the cloth on the left */
+.rw .hero{position:relative;overflow-x:clip}
+.rw .stage{position:relative;height:860px;overflow:hidden;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:40px;padding:96px max(40px,calc((100% - 1200px)/2)) 72px}
+.rw .hero-text{display:flex;flex-direction:column;gap:22px;position:relative;z-index:3}
+.rw .hero .stitched-name{width:min(100%,560px)}
+.rw .frame-slot{display:none}
+.rw .frame{position:absolute;top:0;right:0;width:62%;height:100%;z-index:1;--edge:9%;--soft:34%;--foot:14%;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 var(--edge)),linear-gradient(to top,transparent 0,#000 var(--foot));-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent 0,#000 var(--edge)),linear-gradient(to top,transparent 0,#000 var(--foot));mask-composite:intersect}
+.rw .frame .haze{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 50%;filter:blur(12px);opacity:.85;
+  -webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(var(--soft) - 10%),transparent calc(var(--soft) + 4%));mask-image:linear-gradient(to right,#000 0,#000 calc(var(--soft) - 10%),transparent calc(var(--soft) + 4%))}
+.rw .frame .win{position:absolute;inset:0;overflow:hidden;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 var(--soft));mask-image:linear-gradient(to right,transparent 0,#000 var(--soft))}
+.rw .frame .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 50%;will-change:transform,opacity}
+.rw .frame .inside{object-fit:contain;object-position:50% 50%;opacity:0}
+.rw .frame::after{content:"";position:absolute;left:0;right:0;top:0;height:120px;z-index:2;pointer-events:none;background:linear-gradient(rgba(255,255,255,.72),rgba(255,255,255,0))}
+.rw .cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;font-size:13px;color:var(--grey);display:flex;align-items:center;gap:10px}
+.rw .cue i{display:block;width:1.5px;height:28px;background:linear-gradient(var(--gold),transparent)}
+
+/* 2 about: the weaver is cut out and stitched straight onto the page */
+.rw .sec{position:relative;padding:140px 0}
+.rw .weaver-row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:center}
+.rw .weaver img{width:100%;height:auto}
+.rw .panel{display:flex;flex-direction:column;gap:20px;padding:0 8px}
+
+/* 3 skills: one group at a time, its stitched icon behind it */
+.rw .skills-sec{padding-bottom:40px}
+.rw .show{position:relative;margin-top:40px}
+.rw .show-pin{max-width:1200px;margin:0 auto;padding:0 40px;display:flex;flex-direction:column;gap:12px}
+.rw .skill{position:relative;display:grid;grid-template-columns:120px minmax(0,1fr);gap:28px;align-items:center;padding:18px 0}
+.rw .skill-icon{position:relative;display:block;aspect-ratio:1/.94;width:120px;height:auto;filter:drop-shadow(0 2px 2px rgba(30,34,51,.16))}
+.rw .skill-text{display:flex;flex-direction:column;gap:14px}
+.rw .skill .h3{font-size:30px}
+.rw.is-pin .show{height:calc(5 * 85vh + 100vh)}
+.rw.is-pin .show-pin{position:sticky;top:0;height:100vh;display:grid;align-items:center;gap:0}
+.rw.is-pin .skill{grid-area:1/1;display:block;padding:0;min-height:60vh;opacity:0;will-change:opacity}
+.rw.is-pin .skill-icon{position:absolute;right:2%;top:50%;width:min(40vw,520px);margin-top:calc(min(40vw,520px) * -.47);opacity:1;filter:drop-shadow(0 3px 3px rgba(30,34,51,.18));will-change:transform}
+.rw.is-pin .skill-text{position:relative;z-index:1;min-height:60vh;justify-content:center;max-width:min(640px,54%);gap:22px}
+.rw.is-pin .skill .h3{font-size:clamp(40px,5vw,68px);line-height:1.06}
+.rw.is-pin .skill .chip{min-height:38px;font-size:15px;padding:0 16px}
+
+/* 4 projects: each one gets its own section; the stitched pictures stand on the cloth without a background */
+.rw .loom-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:end;margin:40px 0 0}
+.rw .proj{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:center;max-width:1280px;margin:0 auto;padding:110px 40px}
+.rw .proj.flip{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.rw .proj.flip .proj-art{order:2}
+.rw .proj-art img{width:100%;height:auto;filter:drop-shadow(0 3px 2px rgba(30,34,51,.12))}
+.rw .proj-text{display:flex;flex-direction:column;gap:16px}
+.rw .h3.big{font-size:clamp(40px,4.4vw,60px);line-height:1.04}
+.rw.is-pin .proj{min-height:100vh}
+.rw.is-pin .proj-art,.rw.is-pin .proj-text{will-change:transform,opacity}
+.rw .job{margin-top:60px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px}
+.rw .job-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}
+.rw .job-row{padding:26px 4px;display:flex;flex-direction:column;gap:10px;background:repeating-linear-gradient(90deg,rgba(30,34,51,.3) 0 7px,transparent 7px 13px) left bottom/100% 1.5px no-repeat}
+.rw .job-row:nth-last-child(-n+2){background:none}
+.rw .job-row .h3{font-size:21px}
+
+/* 5 education: a vertical stitched timeline and nothing else */
+.rw .timeline{list-style:none;margin:56px 0 0;padding:0 0 0 6px;position:relative;max-width:760px}
+.rw .timeline::before{content:"";position:absolute;left:14px;top:10px;bottom:10px;width:2px;background:repeating-linear-gradient(var(--madder) 0 9px,transparent 9px 15px)}
+.rw .tl{position:relative;padding:0 0 64px 64px;display:flex;flex-direction:column;gap:8px}
+.rw .tl:last-child{padding-bottom:0}
+.rw .tl::before{content:"";position:absolute;left:0;top:6px;width:18px;height:18px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px #FFFFFF,0 0 0 6.5px var(--gold)}
+.rw .tl-year{margin:0;font-family:var(--font-rozha),serif;font-size:30px;line-height:1.1;color:var(--madder)}
+.rw .tl .h3{font-size:24px}
+
+/* 6 contact: the words, then the musicians stitched on the right */
+.rw .singers{position:relative}
+.rw .contact-row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:center}
+/* Dec 23 "and move musisions to the right": contact words first, in the wider column; the musicians run off the right edge */
+/* --sbw is the scrollbar width, set by Story, so 100vw doesn't reach under the scrollbar */
+.rw .singers-art{margin-right:calc(-1 * max(40px, (100vw - var(--sbw, 0px) - 1200px) / 2 + 40px))}
+.rw .singers-art img{width:100%;height:auto}
+.rw .contact{display:flex;flex-direction:column;gap:22px;padding:0 8px;max-width:640px}
+.rw .mail{font-size:15px;color:var(--grey);margin:0}
+
+/* footer: open, borderless, the name in chain stitch */
+.rw .foot{margin-top:40px;color:var(--ink);background:transparent}
+.rw .foot-in{max-width:1280px;margin:0 auto;padding:32px 40px 44px;display:flex;flex-direction:column;gap:28px}
+.rw .foot-top{display:flex;align-items:center;gap:28px}
+.rw .foot-mark{width:clamp(96px,11vw,150px);height:auto;flex:none}
+.rw .foot .chain-name{width:min(100%,880px)}
+.rw .foot-row{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.rw .foot a:not(.btn){color:var(--ink)}
+.rw .foot .cap{color:var(--grey)}
+.rw .foot-cols{display:flex;gap:64px;flex-wrap:wrap}
+.rw .foot-col{display:flex;flex-direction:column;gap:4px}
+.rw .foot-col .cap{font-size:13px;margin-bottom:4px}
+.rw .foot-col a{text-decoration:none;font-size:16px;min-height:36px;display:inline-flex;align-items:center}
+.rw .foot-col a:hover{text-decoration:underline;text-decoration-style:dashed;text-underline-offset:4px}
+.rw .foot-base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:22px;font-size:14px;color:var(--grey)}
+
+/* cutout cloth letters for big section titles, ransom-note placement */
+@property --w{syntax:'<number>';inherits:false;initial-value:1}
+.rw{--t:clamp(36px,5.6vw,84px);position:relative}
+.rw .ct{margin:0;line-height:0}
+.rw .ct-row{display:flex;flex-wrap:wrap;align-items:center;gap:0;padding:calc(var(--t)*.08) 0 calc(var(--t)*.08) calc(var(--t)*.1)}
+.rw .lt{display:block;position:relative;z-index:var(--z,1);width:var(--t);height:var(--t);margin-left:calc(var(--t)*-.12);background:url(/fabric/cloth-letters-sprite.webp) no-repeat;background-size:700% 400%;background-position:var(--x) var(--y);
+  transform:translateY(calc(var(--t)*var(--dy))) rotate(var(--r)) scale(var(--s,1));filter:drop-shadow(0 2px 1.5px rgba(30,34,51,.2))}
+.rw .lt:first-child{margin-left:0}
+.rw .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.rw .say{font-family:var(--font-rozha),serif;font-weight:400;font-size:clamp(28px,3vw,40px);line-height:1.16;margin:0;color:var(--ink);text-wrap:balance}
+.rw .h3{line-height:1.2}
+/* Dec 23: "we should not have the horizontal line opening animation rather than we should use fading" */
+.rw .weft{opacity:var(--w)}
+.rw.is-live .hero .stitched-name{--w:0}
+.rw.is-live.woven .hero .stitched-name{--w:1;transition:--w 1.4s var(--ease)}
+
+/* live preview: one camera from the window, through the spade opening, onto the weaver in About */
+.rw.is-pin .hero{height:300vh}
+.rw.is-pin .stage{position:sticky;top:0;height:100vh;overflow:visible}
+.rw.is-pin .frame{transform:none}
+.rw.is-pin .frame .inside{opacity:var(--w);--w:0;z-index:0}
+.rw .frame .shot:not(.inside){z-index:1}
+.rw.is-pin #about{margin-top:-70vh;padding-top:80px;z-index:3}
+.rw.is-pin #about .weaver img{opacity:0}
+.rw.is-pin.landed #about .weaver img{opacity:1}
+.rw.is-pin.landed .frame{visibility:hidden}
+
+/* phone */
+@media (max-width:820px){
+  .rw{font-size:16px;--t:31px}
+  .rw .wrap{padding:0 20px}
+  .rw .nav-in{padding:10px 20px}
+  .rw .nls .nl{display:none}
+  .rw .nls .theme-t{display:inline-flex;padding:0 10px}
+  .rw .nls .btn{min-height:44px;padding:0 18px;font-size:15px}
+  .rw .brand .name{font-size:26px}
+  .rw .stage{grid-template-columns:1fr;height:auto;gap:24px;padding:0 20px 56px}
+  .rw .frame{position:relative;top:auto;right:auto;width:calc(100% + 40px);margin:0 -20px 0 -20px;height:380px;order:-1;--edge:0%;--soft:0%;--foot:22%}
+  .rw .frame .haze{display:none}
+  .rw .hero .stitched-name{width:100%}
+  .rw .sec{padding:88px 0}
+  .rw .weaver-row,.rw .loom-head,.rw .job,.rw .contact-row{grid-template-columns:1fr;gap:28px}
+  .rw .skill{grid-template-columns:72px minmax(0,1fr);gap:18px}
+  .rw .skill-icon{width:72px}
+  .rw .skill .h3{font-size:24px}
+  .rw.is-pin .skill-icon{position:relative;right:auto;top:auto;bottom:auto;margin:0 0 8px;width:44vw}
+  .rw.is-pin .skill-text{max-width:none;min-height:0}
+  .rw.is-pin .skill{min-height:0;display:flex;flex-direction:column;justify-content:center;height:100vh}
+  .rw.is-pin .skill .h3{font-size:36px}
+  .rw .proj,.rw .proj.flip{grid-template-columns:1fr;gap:28px;padding:72px 20px}
+  .rw .proj.flip .proj-art{order:0}
+  .rw.is-pin .proj{min-height:0}
+  .rw .job{margin-top:40px}
+  .rw .job-rows{grid-template-columns:1fr}
+  .rw .job-row:nth-last-child(-n+2){background:repeating-linear-gradient(90deg,rgba(30,34,51,.3) 0 7px,transparent 7px 13px) left bottom/100% 1.5px no-repeat}
+  .rw .job-row:last-child{background:none}
+  .rw .tl{padding-left:52px}
+  .rw .tl-year{font-size:24px}
+  .rw .tl .h3{font-size:20px}
+  .rw .singers-art{margin-left:-20px;margin-right:-20px}
+  .rw .foot{margin-top:80px}
+  .rw .foot-in{padding:44px 20px 32px}
+  .rw .foot-top{flex-direction:column;align-items:flex-start;gap:14px}
+  .rw .foot-cols{gap:32px}
+  .rw .foot-row{flex-direction:column;align-items:flex-start}
+  .rw.is-pin .hero{height:260vh}
+  .rw.is-pin .stage{height:100svh;align-content:start}
+  .rw.is-pin .frame-slot{display:block;height:46svh;order:-1;margin:0 -20px}
+  .rw.is-pin .frame{position:absolute;margin:0}
+}
+.rw.is-pin .frame-slot{display:block;position:absolute;top:0;right:0;width:62%;height:100%}
+@media (max-width:820px){.rw.is-pin .frame-slot{position:relative;width:auto;height:46svh}}
+@media (prefers-reduced-motion:reduce){
+  .rw .btn,.rw .btn::before{transition:none}
+  .rw .btn:hover{transform:none}
+}
+
+/* shirt buttons: real buttons sewn on as decoration, only in the empty side margins, never over content */
+.rw .foot{position:relative}
+.rw .deco{position:absolute;z-index:0;width:var(--z);height:var(--z);pointer-events:none;background:url(/fabric/shirt-buttons.webp) no-repeat;background-size:600% 100%;background-position:calc(var(--b) * 20%) 0;
+  transform:translateY(var(--py,0px)) rotate(calc(var(--r) + var(--pr,0deg)));filter:drop-shadow(0 5px 6px rgba(30,34,51,.3));will-change:transform}
+@media (max-width:1280px){.rw .deco{display:none}}
+
+/* the header switch between white cloth and dark cloth */
+.rw .theme-t{border:0;background:none;font:inherit;font-size:15px;cursor:pointer}
+
+/* dark mode (Dec 23: "can you also create a dark mode"): the same woven cloth, dyed night indigo.
+   Night cloth #121A28 (ChatGPT khadi, 640px tile at 520px). Ivory words 15.2:1, captions 8.7:1,
+   Madder Light links 6.5:1, Gold stitches 6.6:1, all on the cloth's average tone. */
+:root.dark .rw{--white:#121A28;--ink:#F3EEE4;--madder:#EE7E63;--grey:rgba(243,238,228,.74);--mist:rgba(243,238,228,.1);--rule:rgba(243,238,228,.2);--shade:rgba(0,0,0,.55);color-scheme:dark}
+:root.dark .rw .khadi,:root.dark .rw .cloth{background-color:var(--white)}
+:root.dark .rw .chip{background-image:none;background-color:var(--mist)}
+:root.dark .rw .nl:hover{background:var(--mist)}
+/* primary: the madder cotton is lifted so the cut reads on the night cloth (3.5:1), White label 5.1:1; stitches in Gold */
+:root.dark .rw .btn-primary{--st:rgba(201,150,43,.95)}
+:root.dark .rw .btn-primary::before{filter:brightness(1.25)}
+:root.dark .rw .btn-primary:hover::before{filter:brightness(1.12)}
+/* secondary: indigo would sink into the night cloth, so it becomes white khadi with an Ink label (14:1) */
+:root.dark .rw .btn-secondary{color:#1E2233;--cl:#F3EEE4;--sw:var(--khadi-white);--st:rgba(30,34,51,.55)}
+:root.dark .rw .frame::after{background:linear-gradient(rgba(18,26,40,.72),rgba(18,26,40,0))}
+:root.dark .rw .tl::before{box-shadow:0 0 0 5px #121A28,0 0 0 6.5px var(--gold)}
+:root.dark .rw .job-row,:root.dark .rw .job-row:nth-last-child(-n+2){background:repeating-linear-gradient(90deg,rgba(243,238,228,.3) 0 7px,transparent 7px 13px) left bottom/100% 1.5px no-repeat}
+:root.dark .rw .skill-icon,:root.dark .rw.is-pin .skill-icon{filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
+:root.dark .rw .proj-art img{filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
+:root.dark .rw .lt{filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+:root.dark .rw .deco{filter:drop-shadow(0 5px 6px rgba(0,0,0,.55))}
+/* the indigo weaver and singers keep their ivory running stitch; a faint ivory rim lifts them off the night cloth */
+:root.dark .rw .weaver img,:root.dark .rw .singers-art img{filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
+
+/* Dec 23 "can we also stich in the icons of the skills like js in background": the real logos, machine-embroidered (ChatGPT),
+   sewn onto the cloth beside each skill group, each at its own small angle. They sit right of the words, never under them. */
+.rw .skill-icon .patch{position:absolute;height:auto;max-width:none;transform:rotate(var(--r,0deg))}
+
+/* Dec 22 "create infographics for each project with a fabric like texture": cloth patches joined by a gold running stitch.
+   Labels are live text: White on madder 5.98:1, White on indigo 13.5:1, Ink on white khadi 15.8:1; notes in the page ink. */
+.rw .ig{position:relative;max-width:1200px;margin:0 auto;padding:0 40px 120px;--d:1}
+.rw .proj + .ig{margin-top:-40px}
+.rw .ig-cap{font-size:24px;margin:0 0 26px;color:var(--ink)}
+.rw .ig-flow{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.rw .ig-flow::before{content:"";position:absolute;left:24px;right:14%;top:32px;border-top:2px dashed var(--gold);clip-path:inset(-4px calc((1 - var(--d)) * 100%) -4px 0)}
+.rw .ig-step{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:14px;will-change:transform,opacity}
+.rw .ig-patch{position:relative;isolation:isolate;display:inline-flex;align-items:center;min-height:64px;padding:0 26px;font:600 16px/1.2 var(--font-geist),sans-serif;color:#FFFFFF;--cl:var(--madder);--sw:url(/fabric/swatch-madder.jpg);--st:rgba(255,255,255,.9)}
+.rw .ig-patch::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--sw) center/cover no-repeat;background-color:var(--cl);filter:drop-shadow(0 2px 2px rgba(30,34,51,.18));
+  clip-path:polygon(2% 8%,22% 1%,46% 6%,70% 0,97% 6%,100% 48%,97% 95%,74% 100%,49% 94%,25% 99%,1% 93%,0 50%)}
+.rw .ig-patch::after{content:"";position:absolute;inset:7px 10px;z-index:-1;border:1.5px dashed var(--st);border-radius:2px;pointer-events:none}
+.rw .ig-step:nth-child(3n+2) .ig-patch{--cl:#1C3A5E;--sw:url(/fabric/swatch-indigo.jpg)}
+.rw .ig-step:nth-child(3n) .ig-patch{color:#1E2233;--cl:#FFFFFF;--sw:var(--khadi-white);--st:rgba(30,34,51,.5)}
+.rw .ig-step:nth-child(2n) .ig-patch::before{clip-path:polygon(0 5%,26% 0,51% 7%,77% 1%,99% 7%,98% 52%,100% 96%,72% 100%,47% 95%,21% 100%,2% 94%,1% 47%)}
+.rw .ig-note{font-size:15px;line-height:1.5;color:var(--ink);max-width:16em}
+.rw .ig-aside{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 36px;font-size:15px;color:var(--ink)}
+.rw .ig-aside li{position:relative;padding-left:26px}
+.rw .ig-aside li::before{content:"";position:absolute;left:0;top:.75em;width:16px;border-top:2px dashed var(--gold)}
+.rw .ig-ai{padding-top:40px;padding-bottom:40px}
+/* the stack map: each project, then the stitched logos of what it was built with, on one running stitch */
+.rw .stack-rows{display:flex;flex-direction:column;gap:30px}
+.rw .stack-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:center;will-change:transform,opacity}
+.rw .stack-name{font-size:26px;margin:0}
+.rw .stack-tools{position:relative;list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:18px 40px}
+.rw .stack-tools::before{content:"";position:absolute;left:30px;right:30px;top:32px;border-top:2px dashed var(--gold);clip-path:inset(-4px calc((1 - var(--d)) * 100%) -4px 0)}
+.rw .stack-tool{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;width:110px;text-align:center;font-size:14px;line-height:1.3;color:var(--ink)}
+.rw .stack-tool img{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(30,34,51,.18))}
+@media (max-width:820px){
+  .rw .ig{padding:0 20px 80px}
+  .rw .proj + .ig{margin-top:-30px}
+  .rw .ig-cap{font-size:21px}
+  .rw .ig-flow{grid-template-columns:1fr;gap:22px}
+  .rw .ig-flow::before{left:30px;right:auto;top:30px;bottom:40px;border-top:0;border-left:2px dashed var(--gold);clip-path:inset(0 -4px calc((1 - var(--d)) * 100%) -4px)}
+  .rw .ig-step{gap:8px}
+  .rw .stack-row{grid-template-columns:1fr;gap:12px}
+  .rw .stack-name{font-size:22px}
+  .rw .stack-tools{gap:14px 10px}
+  .rw .stack-tool{width:76px;font-size:13px}
+  .rw .stack-tool img{width:52px;height:52px}
+  .rw .stack-tools::before{top:26px}
+}
+/* dark cloth: indigo would sink into the night, so those patches turn ivory khadi with Ink words (14:1); madder is lifted (White 5.1:1) */
+:root.dark .rw .ig-patch::before{filter:brightness(1.25) drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+:root.dark .rw .ig-step:nth-child(3n+2) .ig-patch,:root.dark .rw .ig-step:nth-child(3n) .ig-patch{color:#1E2233;--cl:#F3EEE4;--sw:var(--khadi-white);--st:rgba(30,34,51,.5)}
+:root.dark .rw .ig-step:nth-child(3n+2) .ig-patch::before,:root.dark .rw .ig-step:nth-child(3n) .ig-patch::before{filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+:root.dark .rw .stack-tool img{filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+@media (prefers-reduced-motion:reduce){.rw .ig{--d:1 !important}}
