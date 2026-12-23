@@ -248,7 +248,7 @@ body{margin:0;background:#FFFFFF url(/fabric/khadi-weave.webp) 0 0/520px 520px}
 /* shirt buttons: real buttons sewn on as decoration, only in the empty side margins, never over content */
 .rw .foot{position:relative}
 .rw .deco{position:absolute;z-index:0;width:var(--z);height:var(--z);pointer-events:none;background:url(/fabric/shirt-buttons.webp) no-repeat;background-size:600% 100%;background-position:calc(var(--b) * 20%) 0;
-  transform:translateY(var(--py,0px)) rotate(calc(var(--r) + var(--pr,0deg)));filter:drop-shadow(0 1px 1px rgba(30,34,51,.32)) drop-shadow(0 7px 8px rgba(30,34,51,.2));will-change:transform}
+  transform:translateY(var(--py,0px)) rotate(calc(var(--r) + var(--pr,0deg)));filter:drop-shadow(0 5px 6px rgba(30,34,51,.3));will-change:transform}
 @media (max-width:1280px){.rw .deco{display:none}}
 
 /* the header switch between white cloth and dark cloth */
@@ -273,9 +273,9 @@ body{margin:0;background:#FFFFFF url(/fabric/khadi-weave.webp) 0 0/520px 520px}
 :root.dark .rw .skill-icon,:root.dark .rw.is-pin .skill-icon{filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
 :root.dark .rw .proj-art img{filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
 :root.dark .rw .lt{filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
-:root.dark .rw .deco{filter:drop-shadow(0 1px 1px rgba(0,0,0,.6)) drop-shadow(0 7px 8px rgba(0,0,0,.4))}
+:root.dark .rw .deco{filter:drop-shadow(0 5px 6px rgba(0,0,0,.55))}
 /* the indigo weaver and singers keep their ivory running stitch; a faint ivory rim lifts them off the night cloth */
-:root.dark .rw .weaver img,:root.dark .rw .singers-art img{filter:drop-shadow(0 0 1px rgba(243,238,228,.45)) drop-shadow(0 3px 4px rgba(0,0,0,.45))}
+:root.dark .rw .weaver img,:root.dark .rw .singers-art img{filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
 
 /* Dec 23 "can we also stich in the icons of the skills like js in background": the real logos, machine-embroidered (ChatGPT),
    sewn onto the cloth beside each skill group, each at its own small angle. They sit right of the words, never under them. */

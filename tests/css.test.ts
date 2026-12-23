@@ -27,3 +27,10 @@ describe('page width', () => {
     expect(css).not.toMatch(/\(100vw - 1200px\)/)
   })
 })
+
+describe('cut-out shadows', () => {
+  it('uses one drop-shadow on cut-outs, since two in a row leave light fragments in Chrome', () => {
+    const rules = css.split('}').filter((r) => /\.deco|\.weaver img|\.singers-art img/.test(r))
+    for (const r of rules) expect(r).not.toMatch(/drop-shadow\([^)]*\)\)?\s*drop-shadow/)
+  })
+})
