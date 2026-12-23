@@ -6,7 +6,7 @@ const rots = [-7, 5, -3, 8, -5.5, 2.5, -8, 6, -2, 7, -4.5, 3.5, -6];
 const dys = [0, -0.1, 0.08, -0.04, 0.12, -0.08, 0.05, -0.12, 0.06, 0.02, -0.06];
 const scs = [1, 0.88, 1.1, 0.94, 1.14, 0.9, 1.04, 0.86, 1.08];
 
-// Page order matters: one seed runs through every title, as on the canvas.
+// One seed runs through every title in this order, as on the canvas (the projects now come before the skills on the page, but the letters keep their look).
 const words = ['ABOUT', 'SKILLS', 'PROJECTS', 'EXPERIENCE', 'EDUCATION', 'CONTACT'] as const;
 export type Title = (typeof words)[number];
 

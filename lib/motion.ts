@@ -1,6 +1,6 @@
 // The scroll story, ported from the approved canvas: one camera flies through the
 // thread window into its spade opening, onto the weaver, and down into About;
-// then the skills show, the projects, the infographics and the singers.
+// then the projects, the infographics, the skills show and the singers.
 // Only transform and opacity change, and nothing runs when motion is off.
 
 export const clamp = (v: number) => Math.max(0, Math.min(1, v));
@@ -117,16 +117,26 @@ export function tick(R: El, vw: number, vh: number): boolean {
     el.style.setProperty('--pr', (t * 14 * s).toFixed(2) + 'deg');
   });
 
-  // skills: all five groups share the screen; each stitched icon turns and lifts a little as its group crosses the screen
+  // skills: the show holds still while each group fades in over its stitched icon
+  const showEl = q('.show');
   const skills = qa('.skill');
-  skills.forEach((el, i) => {
-    const r = el.getBoundingClientRect();
-    const d = clamp((vh - r.top) / (vh + r.height)) - 0.5;
-    const ic = el.querySelector<El>('.skill-icon');
-    if (ic) ic.style.transform = 'translateY(' + (-d * 36).toFixed(1) + 'px) rotate(' + ((i % 2 ? 4 : -4) - d * 8).toFixed(2) + 'deg)';
-    const tx = el.querySelector<El>('.skill-text');
-    if (tx) tx.style.transform = 'translateY(' + (-d * 12).toFixed(1) + 'px)';
-  });
+  if (showEl && skills.length) {
+    const show = showEl.getBoundingClientRect();
+    const sp = clamp(-show.top / Math.max(1, show.height - vh)) * skills.length;
+    skills.forEach((el, i) => {
+      const d = sp - i - 0.5;
+      const o = i === 0
+        ? d < 0 ? 1 : 1 - sm(d, 0.3, 0.5)
+        : i === skills.length - 1
+          ? d > 0 ? 1 : sm(d, -0.5, -0.3)
+          : sm(d, -0.5, -0.3) * (1 - sm(d, 0.3, 0.5));
+      el.style.opacity = o.toFixed(3);
+      const ic = el.querySelector<El>('.skill-icon');
+      if (ic) ic.style.transform = 'translateY(' + (-d * 40).toFixed(1) + 'px) rotate(' + (-4 + d * 6).toFixed(2) + 'deg) scale(' + (0.92 + 0.08 * o).toFixed(3) + ')';
+      const tx = el.querySelector<El>('.skill-text');
+      if (tx) tx.style.transform = 'translateY(' + (-d * 18).toFixed(1) + 'px)';
+    });
+  }
 
   // projects: each picture drifts up and fades in as its section arrives
   const prog = (el: Element) => {

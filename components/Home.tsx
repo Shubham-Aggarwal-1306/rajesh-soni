@@ -34,7 +34,7 @@ function Infographic({ ig, className = 'ig', aside }: { ig: { title: string; ste
   );
 }
 
-const pages = [['about', 'About'], ['skills', 'Skills'], ['projects', 'Projects'], ['experience', 'Experience'], ['contact', 'Contact']] as const;
+const pages = [['about', 'About'], ['projects', 'Projects'], ['experience', 'Experience'], ['skills', 'Skills'], ['contact', 'Contact']] as const;
 
 export function Home() {
   return (
@@ -90,27 +90,6 @@ export function Home() {
           </div>
         </section>
 
-        <section className="sec skills-sec" id="skills">
-          <Decos list={[{ b: 2, z: 54, r: 8, s: 1.2, at: { left: '3%', top: '6%' } }]} />
-          <div className="wrap"><CutoutTitle word="SKILLS" label="Skills" /></div>
-          <div className="show">
-            <div className="show-pin">
-              {shelves.map((s) => (
-                <div key={s.name} className="skill" style={css({ '--c': s.c })}>
-                  <div className="skill-icon" aria-hidden="true">
-                    {s.patches.map((pt) => <ThemedImg key={pt.src.light} className="patch" src={pt.src} loading="lazy" style={css({ left: pt.x, top: pt.y, width: pt.w, '--r': pt.r ?? '0deg' })} />)}
-                  </div>
-                  <div className="skill-text">
-                    <h3 className="h3 chain" style={{ color: s.tc }}>{s.name}</h3>
-                    <div className="chips">{s.tags.map((t) => <span key={t} className="chip">{t}</span>)}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-          <Infographic ig={igAi} className="ig ig-ai" />
-        </section>
-
         <section className="sec" id="work" style={{ paddingTop: 40 }}>
           <Decos list={[
             { b: 4, z: 50, r: 0, s: 0.8, at: { right: '2.8%', top: '9%' } },
@@ -164,6 +143,27 @@ export function Home() {
               </div>
             </div>
           </div>
+        </section>
+
+        <section className="sec skills-sec" id="skills">
+          <Decos list={[{ b: 2, z: 54, r: 8, s: 1.2, at: { left: '3%', top: '6%' } }]} />
+          <div className="wrap"><CutoutTitle word="SKILLS" label="Skills" /></div>
+          <div className="show">
+            <div className="show-pin">
+              {shelves.map((s) => (
+                <div key={s.name} className="skill" style={css({ '--c': s.c })}>
+                  <div className="skill-icon" aria-hidden="true">
+                    {s.patches.map((pt) => <ThemedImg key={pt.src.light} className="patch" src={pt.src} loading="lazy" style={css({ left: pt.x, top: pt.y, width: pt.w, '--r': pt.r ?? '0deg' })} />)}
+                  </div>
+                  <div className="skill-text">
+                    <h3 className="h3 chain" style={{ color: s.tc }}>{s.name}</h3>
+                    <div className="chips">{s.tags.map((t) => <span key={t} className="chip">{t}</span>)}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <Infographic ig={igAi} className="ig ig-ai" />
         </section>
 
         <section className="sec" id="education" style={{ paddingTop: 40, paddingBottom: 60 }}>

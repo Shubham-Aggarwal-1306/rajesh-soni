@@ -54,7 +54,7 @@ describe('home page', () => {
     const c = page();
     expect(c.querySelector('h1')?.textContent).toBe('Rajesh Soni');
     const h2 = [...c.querySelectorAll('h2')].map((h) => h.textContent);
-    expect(h2).toEqual(['About', 'Skills', 'Projects', 'Experience', 'Education', 'Contact']);
+    expect(h2).toEqual(['About', 'Projects', 'Experience', 'Skills', 'Education', 'Contact']);
   });
 
   it('gives every content image alt text', () => {
